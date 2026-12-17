@@ -1,5 +1,5 @@
 {
-    "name": "konectar/filament-content-draft",
+    "name": "konectar-labs/filament-content-draft",
     "description": "Filament 5.x plugin for auto-saving and recovering form content drafts.",
     "type": "library",
     "license": "MIT",

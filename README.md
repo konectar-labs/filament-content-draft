@@ -1,20 +1,23 @@
 # Filament Content Draft
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/konectar/filament-content-draft.svg?style=flat-square)](https://packagist.org/packages/konectar/filament-content-draft)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/konectar-labs/filament-content-draft.svg?style=flat-square)](https://packagist.org/packages/konectar-labs/filament-content-draft)
 [![Filament 5.x](https://img.shields.io/badge/Filament-5.x-f59e0b.svg?style=flat-square)](https://filamentphp.com)
 [![PHP Version](https://img.shields.io/badge/PHP-%5E8.2-777bb4.svg?style=flat-square)](https://php.net)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
-**"Never lose a form submission again."** 
-A robust auto-save and draft recovery solution for Filament 5 that protects user input and restores unfinished work seamlessly.
+**Never lose a form submission again.**
 
-**Filament Content Draft** protects your users from lost work due to accidental tab closures, session timeouts, network blips, or sudden browser crashes. It silently auto-saves form input in the background and offers non-destructive recovery when returning to the form.
+## What is a Filament Content Draft?
+
+Filament Content Draft is a robust auto-save and draft recovery solution for Filament 5. It automatically saves form input and helps users recover unfinished work if they leave a page unexpectedly.
+
+Accidental tab closures, session timeouts, network interruptions, and browser crashes can cause users to lose hours of work. Filament Content Draft helps prevent this by automatically saving form input in the background and allowing users to restore unfinished drafts when returning to the form.
 
 ---
 
 ## 🌟 Key Features
 
-- ⚡ **Zero-Friction Auto-Save**: Seamlessly polls and stores form changes in the background using Livewire's `wire:poll`.
+- ⚡ **Zero-Friction Auto-Save.** Automatically polls and saves form changes in the background using Livewire's `wire:poll`.
 - 🛡️ **Non-Destructive Recovery**: Displays a sleek inline notification banner when an unsaved draft is detected, giving the user full control to **Restore** or **Discard**.
 - 📄 **Full Support for Standard & Modal Forms**:
   - `RecoversContentDraft`: For dedicated `CreateRecord`, `EditRecord`, and custom Filament form pages.
@@ -30,7 +33,9 @@ A robust auto-save and draft recovery solution for Filament 5 that protects user
 
 ## 📦 Installation
 
-In the code examples below, green `+` lines show what to add; unmarked lines show where they go. Remove the leading `+` when copying code into your file. Run shell commands from your Laravel project root unless a different location is shown.
+The following examples show how to install and configure Filament Content Draft in your Laravel project.
+
+In the code examples, green `+` lines indicate what you need to add. Unmarked lines show where the code belongs. Remove the leading `+` when copying code into your files. Run shell commands from your Laravel project root unless a different location is shown.
 
 ### Prerequisites
 
@@ -38,7 +43,7 @@ In the code examples below, green `+` lines show what to add; unmarked lines sho
 - Laravel 12 or later
 - Filament 5.x
 
-### 1. Require the Package
+### 1. Install the Package
 
 **Run from:** Your Laravel project root (`composer.json`).
 
@@ -46,18 +51,18 @@ In the code examples below, green `+` lines show what to add; unmarked lines sho
 composer require konectar-labs/filament-content-draft
 ```
 
-### 2. Publish Configuration and Migrations
+### 2. Publish the Configuration and Migrations
 
-Publish the package configuration file and database migration:
+Run these commands from your Laravel project root, where `artisan` is located.
 
-**Run from:** Your Laravel project root (`artisan`). **Creates:** `config/content-draft.php` and a migration in `database/migrations/`.
+The commands publish `config/content-draft.php` and a migration in `database/migrations/`.
 
 ```bash
 php artisan vendor:publish --tag="content-draft-config"
 php artisan vendor:publish --tag="content-draft-migrations"
 ```
 
-### 3. Run Migrations
+### 3. Run the Migrations
 
 **Run from:** Your Laravel project root (`artisan`).
 
@@ -93,7 +98,7 @@ public function panel(Panel $panel): Panel
 
 ## 🚀 Quick Start & Usage
 
-The package provides two traits depending on whether your form lives on a **dedicated page** or inside a **modal action**.
+The package provides two traits, depending on whether your form lives on a **dedicated page** or inside a **modal action**.
 
 ---
 
@@ -137,7 +142,8 @@ class EditPost extends EditRecord
 </code></pre>
 
 
-**That's it!**
+Draft recovery is now enabled on these pages.
+
 - While editing, any changes will be automatically saved every 5 seconds (configurable).
 - When a user leaves and returns, a banner prompt appears: **"Unsaved draft available"** with **Restore** and **Discard** options.
 - Once the user clicks "Save" or "Create", the draft is automatically removed.
@@ -148,7 +154,7 @@ class EditPost extends EditRecord
 
 If your resource or page manages records via modal dialogs (`CreateAction` or `EditAction` in tables or page headers), use the `RecoversModalContentDraft` trait on the parent Page or List class.
 
-**File:** `app/Filament/Resources/Categories/Pages/ListCategories.php` (use the page that owns your modal actions).
+In this example, the modal actions are in `app/Filament/Resources/Categories/Pages/ListCategories.php`. Use the path to the page that contains your modal actions.
 
 <pre><code>
 namespace App\Filament\Resources\Categories\Pages;
@@ -210,7 +216,7 @@ protected function contentDraftKey(): string
 ```
 
 #### In Modal Actions (`RecoversModalContentDraft`):
-**File:** The page that owns the modal actions, for example `app/Filament/Resources/Categories/Pages/ListCategories.php`.
+Add the methods to the page that contains the modal actions, such as `app/Filament/Resources/Categories/Pages/ListCategories.php`.
 
 ```php
 protected function createDraftKey(): string
@@ -228,7 +234,7 @@ protected function editDraftKey(int|string|null $recordId): string
 
 ### 2. Excluding Sensitive Fields
 
-By default, common password fields are ignored. You can specify additional fields that should never be saved to drafts (e.g., credit card details, API secrets, SSNs):
+By default, common password fields are excluded from draft saving. You can specify additional fields to exclude, such as credit card details, API secrets, and SSNs.
 
 #### Globally via `config/content-draft.php`:
 **File:** `config/content-draft.php` in your Laravel project, after publishing the config. Add your field names to the existing `except_fields` array.
@@ -264,12 +270,12 @@ public function modalContentDraftExcept(): array
 
 ---
 
-### 3. Lock Form While Restore Decision is Pending
+### 3. Lock the Form While a Restore Decision Is Pending
 
-To prevent users from modifying or dirtying the form before making a decision to **Restore** or **Discard** an existing draft, you can enable form locking:
+You can temporarily disable form fields while users decide whether to **Restore** or **Discard** an existing draft. This prevents them from making changes before resolving the pending draft.
 
 #### Via Plugin Builder:
-**File:** `app/Providers/Filament/AdminPanelProvider.php` (or the panel provider where you registered the plugin). Add the method to your existing `ContentDraftPlugin::make()` call.
+In the panel provider where you registered the plugin, such as `app/Providers/Filament/AdminPanelProvider.php`, add the following method to your existing `ContentDraftPlugin::make()` call.
 
 ```diff
  ContentDraftPlugin::make()
@@ -319,7 +325,7 @@ CONTENT_DRAFT_POSITION=bottom-right
 
 ### 5. Custom Poll Interval
 
-Change how frequently drafts are saved (in seconds):
+By default, drafts are saved at regular intervals. You can change how frequently the package saves drafts by specifying the interval in seconds.
 
 **File:** `app/Providers/Filament/AdminPanelProvider.php` (or your panel provider).
 
@@ -353,9 +359,9 @@ php artisan drafts:prune --days=3
 ```
 
 ### Automated Daily Pruning
-The package's `ContentDraftServiceProvider` automatically registers the command in your Laravel scheduler to run **daily**:
+The `ContentDraftServiceProvider` automatically registers the command to run **daily** in your Laravel scheduler.
 
-**Package file:** `src/ContentDraftServiceProvider.php`. This registration is included with the package; no application code needs to be added.
+The package includes this registration in `src/ContentDraftServiceProvider.php`.
 
 ```php
 $schedule->command('drafts:prune')->daily();
@@ -434,7 +440,7 @@ return [
 3. **Dirty-State Detection**:
    - Every *N* seconds, `wire:poll` triggers `saveDraft()`.
    - If the form is empty, saving is skipped.
-   - If the form content equals the reference state (e.g., user erased their changes or pressed undo), the existing draft is automatically cleaned up.
+   - If the form content equals the reference state (e.g., the user erased the changes or pressed undo), the existing draft is automatically cleaned up.
    - Otherwise, the serialized payload is saved to the database via an idempotent `updateOrCreate()`.
 4. **Restoration & Continuation**:
    - Clicking **Restore** fills the form with the saved draft payload. The draft row stays safely in the database until the actual record is saved, so closing the tab immediately after restoring will not lose the restored data.
@@ -459,12 +465,13 @@ composer test -- --filter=PageDraftTest
 ```
 
 The PHPUnit suite uses Laravel Testbench and an isolated in-memory SQLite database.
-It covers page and modal draft saving, restore/discard protection, recursive sensitive-field
-filtering, user isolation, cleanup after saving, model persistence, migration constraints,
-pruning boundaries, scheduler registration, and plugin configuration. Trait fixtures exercise
-Laravel persistence without a browser; use the steps below to verify the rendered Filament UI.
 
-To verify that the module works smoothly in your project:
+The suite covers page and modal draft saving, restore/discard protection, recursive sensitive-field
+filtering, user isolation, cleanup after saving, model persistence, migration constraints,
+pruning boundaries, scheduler registration, and plugin configuration.
+
+Trait fixtures exercise Laravel persistence without a browser. Use these steps to verify the rendered Filament UI in your project.
+
 1. Navigate to any resource create or edit page with `RecoversContentDraft`.
 2. Type in some text and wait for the **"Draft saved at HH:MM:SS"** indicator.
 3. Refresh the page or close the tab and reopen it.
@@ -477,7 +484,7 @@ To verify that the module works smoothly in your project:
 ## 🤝 Contributing & Support
 
 - If you encounter issues or have feature requests, please submit an issue or pull request to the repository.
-- Built and maintained with ❤️ by the Konectar Team.
+- Built and maintained with ❤️ by the konectar Team.
 
 ---
 
