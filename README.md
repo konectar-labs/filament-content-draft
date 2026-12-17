@@ -43,7 +43,7 @@ In the code examples below, green `+` lines show what to add; unmarked lines sho
 **Run from:** Your Laravel project root (`composer.json`).
 
 ```bash
-composer require konectar/filament-content-draft
+composer require konectar-labs/filament-content-draft
 ```
 
 ### 2. Publish Configuration and Migrations
