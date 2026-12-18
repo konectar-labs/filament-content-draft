@@ -5,7 +5,7 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Konectar Team"
+            "name": "KonectarLabs Team"
         }
     ],
     "require": {
@@ -15,14 +15,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Konectar\\FilamentContentDraft\\": "src/",
-            "Konectar\\FilamentContentDraft\\Database\\Factories\\": "database/factories/"
+            "KonectarLabs\\FilamentContentDraft\\": "src/",
+            "KonectarLabs\\FilamentContentDraft\\Database\\Factories\\": "database/factories/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Konectar\\FilamentContentDraft\\ContentDraftServiceProvider"
+                "KonectarLabs\\FilamentContentDraft\\ContentDraftServiceProvider"
             ]
         }
     },
@@ -32,7 +32,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Konectar\\FilamentContentDraft\\Tests\\": "tests/"
+            "KonectarLabs\\FilamentContentDraft\\Tests\\": "tests/"
         }
     },
     "scripts": {

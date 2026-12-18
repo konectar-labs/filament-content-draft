@@ -1,12 +1,12 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Tests;
+namespace KonectarLabs\FilamentContentDraft\Tests;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Konectar\FilamentContentDraft\ContentDraftServiceProvider;
-use Konectar\FilamentContentDraft\Models\ContentDraft;
-use Konectar\FilamentContentDraft\Tests\Fixtures\User;
+use KonectarLabs\FilamentContentDraft\ContentDraftServiceProvider;
+use KonectarLabs\FilamentContentDraft\Models\ContentDraft;
+use KonectarLabs\FilamentContentDraft\Tests\Fixtures\User;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra

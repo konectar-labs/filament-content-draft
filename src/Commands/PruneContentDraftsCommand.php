@@ -1,9 +1,9 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Commands;
+namespace KonectarLabs\FilamentContentDraft\Commands;
 
 use Illuminate\Console\Command;
-use Konectar\FilamentContentDraft\Models\ContentDraft;
+use KonectarLabs\FilamentContentDraft\Models\ContentDraft;
 
 class PruneContentDraftsCommand extends Command
 {

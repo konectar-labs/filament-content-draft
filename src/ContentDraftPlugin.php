@@ -1,6 +1,6 @@
 <?php
 
-namespace Konectar\FilamentContentDraft;
+namespace KonectarLabs\FilamentContentDraft;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;

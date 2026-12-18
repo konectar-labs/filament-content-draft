@@ -1,6 +1,6 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Tests\Fixtures;
+namespace KonectarLabs\FilamentContentDraft\Tests\Fixtures;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 

@@ -1,10 +1,10 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Tests\Feature;
+namespace KonectarLabs\FilamentContentDraft\Tests\Feature;
 
-use Konectar\FilamentContentDraft\ContentDraftPlugin;
-use Konectar\FilamentContentDraft\Tests\Fixtures\User;
-use Konectar\FilamentContentDraft\Tests\TestCase;
+use KonectarLabs\FilamentContentDraft\ContentDraftPlugin;
+use KonectarLabs\FilamentContentDraft\Tests\Fixtures\User;
+use KonectarLabs\FilamentContentDraft\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class PluginTest extends TestCase

@@ -1,8 +1,8 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Tests\Fixtures;
+namespace KonectarLabs\FilamentContentDraft\Tests\Fixtures;
 
-use Konectar\FilamentContentDraft\Concerns\RecoversContentDraft;
+use KonectarLabs\FilamentContentDraft\Concerns\RecoversContentDraft;
 
 // A small host for exercising the trait with real Laravel persistence.
 class DraftPage

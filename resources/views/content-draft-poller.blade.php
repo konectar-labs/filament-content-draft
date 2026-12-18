@@ -1,12 +1,12 @@
 @php
     try {
-        $interval = \Konectar\FilamentContentDraft\ContentDraftPlugin::get()->getPollInterval();
+        $interval = \KonectarLabs\FilamentContentDraft\ContentDraftPlugin::get()->getPollInterval();
     } catch (\Throwable $e) {
         $interval = config('content-draft.poll_interval', 5);
     }
 
     try {
-        $position = \Konectar\FilamentContentDraft\ContentDraftPlugin::get()->getPosition();
+        $position = \KonectarLabs\FilamentContentDraft\ContentDraftPlugin::get()->getPosition();
     } catch (\Throwable $e) {
         $position = config('content-draft.position', 'under-form');
     }

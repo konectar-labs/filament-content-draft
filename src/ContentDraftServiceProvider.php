@@ -1,9 +1,9 @@
 <?php
 
-namespace Konectar\FilamentContentDraft;
+namespace KonectarLabs\FilamentContentDraft;
 
 use Illuminate\Console\Scheduling\Schedule;
-use Konectar\FilamentContentDraft\Commands\PruneContentDraftsCommand;
+use KonectarLabs\FilamentContentDraft\Commands\PruneContentDraftsCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 

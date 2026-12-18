@@ -1,11 +1,11 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Tests\Feature;
+namespace KonectarLabs\FilamentContentDraft\Tests\Feature;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Schema;
-use Konectar\FilamentContentDraft\Tests\TestCase;
+use KonectarLabs\FilamentContentDraft\Tests\TestCase;
 
 class StorageAndPruningTest extends TestCase
 {

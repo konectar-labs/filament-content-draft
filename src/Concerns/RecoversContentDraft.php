@@ -1,6 +1,6 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Concerns;
+namespace KonectarLabs\FilamentContentDraft\Concerns;
 
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -13,8 +13,8 @@ use Filament\View\PanelsRenderHook;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
-use Konectar\FilamentContentDraft\ContentDraftPlugin;
-use Konectar\FilamentContentDraft\Models\ContentDraft;
+use KonectarLabs\FilamentContentDraft\ContentDraftPlugin;
+use KonectarLabs\FilamentContentDraft\Models\ContentDraft;
 use Livewire\Attributes\On;
 
 trait RecoversContentDraft

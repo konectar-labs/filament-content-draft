@@ -1,6 +1,6 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Models;
+namespace KonectarLabs\FilamentContentDraft\Models;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;

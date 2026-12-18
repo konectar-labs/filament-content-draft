@@ -1,8 +1,8 @@
 <?php
 
-namespace Konectar\FilamentContentDraft\Tests\Fixtures;
+namespace KonectarLabs\FilamentContentDraft\Tests\Fixtures;
 
-use Konectar\FilamentContentDraft\Concerns\RecoversModalContentDraft;
+use KonectarLabs\FilamentContentDraft\Concerns\RecoversModalContentDraft;
 
 class DraftModal
 {

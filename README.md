@@ -79,7 +79,7 @@ Add `ContentDraftPlugin` to your Filament Panel provider (e.g. `app/Providers/Fi
 **File:** `app/Providers/Filament/AdminPanelProvider.php` (or your panel provider).
 
 
-<pre><code><strong>use Konectar\FilamentContentDraft\ContentDraftPlugin;</strong>
+<pre><code><strong>use KonectarLabs\FilamentContentDraft\ContentDraftPlugin;</strong>
 
 public function panel(Panel $panel): Panel
 {
@@ -113,7 +113,7 @@ Use the `RecoversContentDraft` trait in your dedicated `CreateRecord` or `EditRe
 
 use App\Filament\Resources\Posts\PostResource;
 use Filament\Resources\Pages\CreateRecord;
-<strong>use Konectar\FilamentContentDraft\Concerns\RecoversContentDraft;</strong>
+<strong>use KonectarLabs\FilamentContentDraft\Concerns\RecoversContentDraft;</strong>
 
 class CreatePost extends CreateRecord
 {
@@ -131,7 +131,7 @@ class CreatePost extends CreateRecord
 
 use App\Filament\Resources\Posts\PostResource;
 use Filament\Resources\Pages\EditRecord;
-<strong>use Konectar\FilamentContentDraft\Concerns\RecoversContentDraft;</strong>
+<strong>use KonectarLabs\FilamentContentDraft\Concerns\RecoversContentDraft;</strong>
 
 class EditPost extends EditRecord
 {
@@ -164,7 +164,7 @@ use Filament\Actions\CreateAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Tables\Table;
-<strong>use Konectar\FilamentContentDraft\Concerns\RecoversModalContentDraft;</strong>
+<strong>use KonectarLabs\FilamentContentDraft\Concerns\RecoversModalContentDraft;</strong>
 
 class ListCategories extends ListRecords
 {
@@ -484,7 +484,7 @@ Trait fixtures exercise Laravel persistence without a browser. Use these steps t
 ## 🤝 Contributing & Support
 
 - If you encounter issues or have feature requests, please submit an issue or pull request to the repository.
-- Built and maintained with ❤️ by the konectar Team.
+- Built and maintained with ❤️ by the konectarLabs Team.
 
 ---
 
